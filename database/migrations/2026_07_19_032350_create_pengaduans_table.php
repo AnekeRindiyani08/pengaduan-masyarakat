@@ -1,0 +1,55 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('pengaduans', function (Blueprint $table) {
+
+        $table->id();
+
+        $table->string('nomor_pengaduan')->unique();
+
+        $table->string('nik',16);
+
+        $table->string('nama');
+
+        $table->string('email');
+
+        $table->string('no_hp',15);
+
+        $table->string('kategori');
+
+        $table->string('judul');
+
+        $table->text('isi_pengaduan');
+
+        $table->string('foto')->nullable();
+
+        $table->enum('status',[
+            'Menunggu',
+            'Diproses',
+            'Selesai',
+            'Ditolak'
+        ])->default('Menunggu');
+
+        $table->timestamps();
+
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('pengaduans');
+    }
+};
